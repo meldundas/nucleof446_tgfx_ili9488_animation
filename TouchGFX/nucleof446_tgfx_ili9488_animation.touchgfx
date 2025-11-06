@@ -1,0 +1,181 @@
+{
+  "Application": {
+    "Screens": [
+      {
+        "Name": "Main",
+        "Components": [
+          {
+            "Type": "ScalableImage",
+            "Name": "background",
+            "Width": 480,
+            "Height": 320,
+            "Filename": "background.png",
+            "ScalingAlgorithm": "Nearest-neighbor"
+          },
+          {
+            "Type": "Box",
+            "Name": "whiteBox",
+            "Y": 110,
+            "Width": 480,
+            "Height": 100,
+            "Color": {
+              "Red": 220,
+              "Green": 228,
+              "Blue": 230
+            }
+          },
+          {
+            "Type": "Image",
+            "Name": "lionImage",
+            "X": 90,
+            "Y": -7,
+            "Width": 300,
+            "Height": 335,
+            "RelativeFilename": "lion.png"
+          },
+          {
+            "Type": "Image",
+            "Name": "bulbWhite",
+            "X": 410,
+            "Y": 249,
+            "Width": 60,
+            "Height": 60,
+            "RelativeFilename": "peare_hvid.png"
+          },
+          {
+            "Type": "Image",
+            "Name": "bulbYellow",
+            "X": 410,
+            "Y": 249,
+            "Width": 60,
+            "Height": 60,
+            "Visible": false,
+            "RelativeFilename": "peare_gul.png"
+          },
+          {
+            "Type": "AnimatedImage",
+            "Name": "animatedViking",
+            "X": -49,
+            "Y": 230,
+            "Width": 98,
+            "Height": 98,
+            "Visible": false,
+            "FileNameFirst": "vikes0.png",
+            "FileNameLast": "vikes9.png",
+            "UpdateTicksInterval": 5,
+            "StartOnLoad": true,
+            "LoopEnabled": true
+          },
+          {
+            "Type": "ImageProgress",
+            "Name": "imageProgress1",
+            "X": 100,
+            "Y": 46,
+            "Width": 280,
+            "Height": 65,
+            "Visible": false,
+            "FileNameProgress": "hor_therm_progress.png",
+            "AnchorAtZero": true,
+            "Direction": "Right",
+            "FileNameBackground": "hor_therm_bg.png",
+            "IndicatorPositionX": 18,
+            "IndicatorPositionY": 15,
+            "IndicatorPositionWidth": 300,
+            "IndicatorPositionHeight": 20,
+            "ProgressRangeMax": 100,
+            "ProgressInitialValue": 81
+          },
+          {
+            "Type": "AnimatedImage",
+            "Name": "animatedImage1",
+            "Y": 120,
+            "Width": 100,
+            "Height": 100,
+            "Visible": false,
+            "FileNameFirst": "chars0.png",
+            "FileNameLast": "chars9.png",
+            "UpdateTicksInterval": 10,
+            "StartOnLoad": true,
+            "LoopEnabled": true
+          }
+        ],
+        "Interactions": [
+          {
+            "InteractionName": "toggleBulbColor",
+            "Trigger": {
+              "Type": "TriggerClicked"
+            },
+            "Action": {
+              "Type": "ActionExecuteCode",
+              "Code": "presenter->toggleLed();"
+            }
+          },
+          {
+            "InteractionName": "Interaction1",
+            "Trigger": {
+              "Type": "TriggerOnEveryTick",
+              "TickCount": 1
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "moveChar"
+            }
+          }
+        ]
+      }
+    ],
+    "CustomContainerDefinitions": [],
+    "Name": "MyApplication",
+    "Resolution": {
+      "Width": 320,
+      "Height": 480
+    },
+    "SelectedColorDepth": 16,
+    "StartupScreenName": "Main",
+    "SelectedStartupLanguage": "GB",
+    "TouchGfxPath": "../Middlewares/ST/touchgfx",
+    "UIPath": ".",
+    "AvailableColorDepths": [
+      16
+    ],
+    "AvailableLCDs": {
+      "16": "LCD16bppSerialFlash"
+    },
+    "AvailableSections": [
+      "ExtFlashSection",
+      "IntFlashSection"
+    ],
+    "AvailableResolutions": [
+      {
+        "Width": 320,
+        "Height": 480
+      }
+    ],
+    "PhysicalButtons": [],
+    "FrameworkFeatures": {
+      "LCD16bppSerialFlash": {
+        "Id": "LCD16bppSerialFlash",
+        "IsEnabled": true
+      }
+    },
+    "GenerateAssetsCommand": "make -f simulator/gcc/Makefile assets -j8",
+    "PostGenerateCommand": "touchgfx update_project --project-file=simulator/msvs/Application.vcxproj",
+    "PostGenerateTargetCommand": "touchgfx update_project",
+    "CompileSimulatorCommand": "make -f simulator/gcc/Makefile -j8",
+    "RunSimulatorCommand": "build\\bin\\simulator.exe",
+    "LandscapeSkinX": 0,
+    "LandscapeSkinY": 0,
+    "PortraitSkinX": 0,
+    "PortraitSkinY": 0,
+    "DisplayOrientation": "Landscape",
+    "Family": "STM32F4",
+    "SubFamily": "STM32F446",
+    "Toolchain": "STM32CubeIDE",
+    "Platform": "m4",
+    "ProjectFile": "../nucleof446_tgfx_ili9488_animation.ioc",
+    "OptionalComponentsRoot": "../Middlewares/ST/touchgfx_components",
+    "OptionalComponents": [],
+    "AdditionalFeatures": []
+  },
+  "Version": "4.26.0"
+}
